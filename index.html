@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Dla Ciebie, kochanie ❤️</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@600;700&display=swap');
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;display:grid;place-items:center;overflow:hidden;font-family:'DM Sans',sans-serif;color:#704658;background:radial-gradient(circle at 20% 15%,#fff9fb,#f9e5ed 48%,#efd0dc)}
+.glow{position:fixed;width:340px;height:340px;border-radius:50%;filter:blur(75px);opacity:.5;pointer-events:none}
+.g1{background:#ffd2e1;top:-130px;left:-100px}.g2{background:#e8c8f0;right:-120px;bottom:-130px}
+.wrap{width:min(94vw,700px);position:relative;z-index:1;text-align:center;padding:20px 0}
+.kicker{font-size:12px;letter-spacing:3px;text-transform:uppercase;color:#aa7488;margin-bottom:25px}
+.card-scene{width:min(92vw,580px);height:370px;margin:auto;perspective:1800px;position:relative;cursor:pointer;filter:drop-shadow(0 22px 28px #94576e30)}
+.card-inside{position:absolute;inset:0;border-radius:13px;background:#fffafa;display:flex;align-items:center;justify-content:center;overflow:hidden;border:1px solid #f1d5df}
+.card-inside:before,.card-inside:after{content:"";position:absolute;width:140px;height:140px;border:1px solid #f4dce4;border-radius:50%;opacity:.7}
+.card-inside:before{left:-70px;top:-70px}.card-inside:after{right:-70px;bottom:-70px}
+.inside-note{max-width:82%;padding:22px;opacity:0;transform:translateY(12px);transition:opacity .7s .55s,transform .7s .55s}
+.inside-note .small{font-size:11px;letter-spacing:2.5px;text-transform:uppercase;color:#bd8297}
+.inside-note h1{font:700 clamp(27px,5vw,39px)/1.15 'Playfair Display',serif;color:#a65372;margin:12px 0}
+.inside-note p{font-size:14px;line-height:1.65;margin:7px 0;color:#795968}
+.inside-note .sign{font:600 21px 'Playfair Display',serif;color:#b96c88;margin-top:12px}
+.cover{
+ position:absolute;inset:0;z-index:3;transform-origin:left center;transform-style:preserve-3d;
+ transition:transform 1.45s cubic-bezier(.2,.75,.15,1);border-radius:13px;
+}
+.cover-front,.cover-back{position:absolute;inset:0;backface-visibility:hidden;border-radius:13px;overflow:hidden}
+.cover-front{background:linear-gradient(135deg,#f6cbd8,#e9aebe 58%,#df9eb3);display:flex;align-items:center;justify-content:center;border:1px solid #e5aabd}
+.cover-front:before{content:"";position:absolute;inset:15px;border:1px solid #fff8fa99;border-radius:8px}
+.cover-front:after{content:"";position:absolute;width:240px;height:240px;border:1px solid #fff8fa66;border-radius:50%}
+.cover-back{transform:rotateY(180deg);background:linear-gradient(135deg,#fff5f8,#f9e4eb);border:1px solid #efd2dd}
+.cover-back:after{content:"";position:absolute;inset:15px;border:1px solid #eacbd6;border-radius:8px}
+.cover-title{position:relative;z-index:1;padding:25px}
+.cover-title .tiny{font-size:12px;letter-spacing:3px;text-transform:uppercase;color:#99566e}
+.cover-title h2{font:700 clamp(32px,7vw,48px)/1.1 'Playfair Display',serif;color:#984d6a;margin:15px 0}
+.cover-title .heart{font-size:39px;color:#bd6685;margin-top:8px;display:block;animation:pulse 1.8s infinite}
+.cover-title .tap{font-size:12px;color:#9e667b;letter-spacing:1px;margin-top:18px}
+.open .cover{transform:rotateY(-180deg)}
+.open .inside-note{opacity:1;transform:translateY(0)}
+.instruction{font-size:14px;color:#a56d82;margin-top:25px;transition:opacity .3s}
+.open .instruction{opacity:0}
+.actions{display:none;margin-top:16px}
+.open .actions{display:block;animation:fade .6s .8s both}
+button{border:0;border-radius:999px;padding:12px 20px;background:#c96f8b;color:white;font:600 13px 'DM Sans';cursor:pointer;box-shadow:0 7px 18px #c96f8b44}
+button:hover{background:#b95d7b;transform:translateY(-2px)}
+.float-heart{position:fixed;bottom:-30px;color:#d77f9b;opacity:0;animation:float 6s linear forwards;pointer-events:none}
+@keyframes float{0%{transform:translateY(0) rotate(0);opacity:0}12%{opacity:.7}90%{opacity:.5}100%{transform:translateY(-110vh) rotate(35deg);opacity:0}}
+@keyframes pulse{50%{transform:scale(1.13)}}
+@keyframes fade{from{opacity:0}to{opacity:1}}
+@media(max-width:520px){.card-scene{height:410px}.inside-note{max-width:91%;padding:15px}.inside-note p{font-size:12px;line-height:1.5}.inside-note h1{font-size:28px}.wrap{padding:12px 0}}
+</style>
+</head>
+<body>
+<div class="glow g1"></div><div class="glow g2"></div>
+<main class="wrap" id="scene">
+ <div class="kicker">mała niespodzianka dla Ciebie</div>
+ <div class="card-scene" id="card" role="button" tabindex="0" aria-label="Otwórz kartkę">
+  <div class="card-inside">
+   <div class="inside-note">
+    <h1>Wracaj szybko do zdrowia, kochanie! ❤️</h1>
+   </div>
+  </div>
+  <div class="cover" id="cover">
+   <div class="cover-front">
+    <div class="cover-title"><span class="heart">♥</span></div>
+   </div>
+   <div class="cover-back"></div>
+  </div>
+ </div>
+ <div class="instruction">Kliknij kartkę, aby otworzyć ją jak prawdziwą laurkę 💌</div>
+ <div class="actions"><button id="kiss">Jeszcze jeden buziak? 😘</button></div>
+</main>
+<script>
+const scene=document.getElementById('scene'),card=document.getElementById('card');
+function heart(){const h=document.createElement('div');h.className='float-heart';h.textContent=Math.random()>.35?'♥':'♡';h.style.left=Math.random()*100+'vw';h.style.fontSize=(14+Math.random()*23)+'px';h.style.animationDuration=(5+Math.random()*4)+'s';document.body.appendChild(h);setTimeout(()=>h.remove(),9500)}
+function openCard(){if(scene.classList.contains('open'))return;scene.classList.add('open');for(let i=0;i<22;i++)setTimeout(heart,i*75)}
+card.addEventListener('click',openCard);
+card.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();openCard()}});
+document.getElementById('kiss').addEventListener('click',()=>{for(let i=0;i<16;i++)setTimeout(heart,i*80);const b=document.getElementById('kiss');b.textContent='Muuuuua! ❤️';setTimeout(()=>b.textContent='Jeszcze jeden buziak? 😘',1800)});
+</script>
+</body>
+</html>
